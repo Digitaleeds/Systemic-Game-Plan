@@ -1,0 +1,8 @@
+{
+  "name": "Vice Tours",
+  "description": "​Create a single-page interactive game map and personal guide web app with a sleek dark tactical UI inspired by MapGenie.\n​Color Palette:\n​Background Void: #0B0E14\n​Sidebar \u0026 Drawer Surface: #131720\n​Cards \u0026 Inputs: #1C222E with #2A3241 borders\n​Primary Accent: #00E5FF (Cyan)\n​Found/Completed Accent: #10B981 (Emerald)\n​Personal Notes Accent: #F59E0B (Amber)\n​Layout \u0026 Features:\n​1. Full-Screen Interactive Map Canvas: Support smooth pan and zoom on a custom dark/grayscale map canvas, plus right-click (or long-press) to drop custom personal pins with custom titles and notes.\n​2. Left Collapsible Sidebar (300px): Include a top Game/Map selector dropdown, live search bar, \"Show All / Hide All\" buttons, a \"Fade Found\" toggle, and collapsible category accordions with colored icons and live found/total counters.\n​3. Marker Popovers: Clicking any pin opens a compact dark card showing the title, region, quick tip, a \"Mark Found\" toggle saved to localStorage, and an \"Open Guide\" button.\n​4. Right Slide-Over Guide Drawer (380px): A built-in personal walkthrough and checklist reader that syncs with the selected map pin or lets me browse my custom game notes, checklists, and overall completion stats without leaving the map.\n​5. Universal JSON Data Loader: Include a clean \"Import / Export Data\" modal so I can load my own JSON datasets for any game and back up my personal progress locally.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

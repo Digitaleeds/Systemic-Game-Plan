@@ -1,0 +1,730 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --atlas-ink: #3b0f4c;
+  --atlas-muted: #6d2869;
+  --atlas-accent: #be185d;
+  --atlas-accent-dark: #f472b6;
+  --atlas-violet: #9333ea;
+  --atlas-emerald: #0d9488;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #faf0f8;
+    color: #3b0f4c;
+  }
+
+  html.dark,
+  html.dark body,
+  html.dark #root {
+    background-color: #160921;
+    color: #fdf4ff;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: 'Barlow Condensed', 'DM Sans', system-ui, -apple-system, sans-serif;
+    letter-spacing: 0.015em;
+  }
+
+  .font-mono-tabular {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Crisp Vice City Wordmark */
+.vice-brand-text {
+  color: #4a1259;
+}
+
+.dark .vice-brand-text {
+  color: #fdf2f8;
+}
+
+/* Borderless Floating Top Controls directly over the full-bleed map canvas */
+.vice-floating-brand {
+  background: linear-gradient(135deg, rgba(254, 245, 253, 0.94) 0%, rgba(246, 228, 248, 0.92) 100%);
+  box-shadow:
+    0 4px 16px rgba(74, 18, 89, 0.14),
+    0 1px 3px rgba(74, 18, 89, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.dark .vice-floating-brand {
+  background: linear-gradient(135deg, rgba(32, 13, 48, 0.92) 0%, rgba(50, 16, 64, 0.90) 100%);
+  box-shadow:
+    0 6px 20px rgba(4, 1, 12, 0.46),
+    0 2px 6px rgba(190, 24, 93, 0.18),
+    inset 0 1px 0 rgba(251, 207, 232, 0.16);
+}
+
+.vice-floating-nav-pill {
+  background: linear-gradient(135deg, rgba(254, 245, 253, 0.93) 0%, rgba(246, 228, 248, 0.91) 100%);
+  box-shadow:
+    0 4px 14px rgba(74, 18, 89, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.dark .vice-floating-nav-pill {
+  background: linear-gradient(135deg, rgba(28, 12, 44, 0.90) 0%, rgba(44, 15, 58, 0.88) 100%);
+  box-shadow:
+    0 5px 18px rgba(4, 1, 12, 0.42),
+    inset 0 1px 0 rgba(251, 207, 232, 0.14);
+}
+
+/* Unified Vice City Floating Drawers, Inspector, Minimap & Modals */
+.vice-glass-panel {
+  background: linear-gradient(155deg, rgba(253, 244, 252, 0.97) 0%, rgba(246, 230, 247, 0.97) 100%);
+  border: 1px solid rgba(162, 28, 175, 0.22);
+  box-shadow:
+    0 4px 16px rgba(74, 18, 89, 0.12),
+    0 14px 36px rgba(134, 25, 143, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.dark .vice-glass-panel {
+  background: linear-gradient(155deg, rgba(32, 14, 46, 0.96) 0%, rgba(44, 16, 56, 0.96) 100%);
+  border: 1px solid rgba(236, 72, 153, 0.34);
+  box-shadow:
+    0 4px 18px rgba(6, 2, 14, 0.52),
+    0 16px 40px rgba(131, 24, 67, 0.26),
+    inset 0 1px 0 rgba(251, 207, 232, 0.14);
+}
+
+/* Satin Medium-Contrast Vice Surface for Map Legend */
+.vice-frosted-panel {
+  background: linear-gradient(155deg, rgba(252, 242, 251, 0.94) 0%, rgba(244, 226, 246, 0.94) 100%);
+  border: 1px solid rgba(162, 28, 175, 0.30);
+  box-shadow:
+    0 6px 20px rgba(74, 18, 89, 0.16),
+    0 16px 40px rgba(134, 25, 143, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+
+.dark .vice-frosted-panel {
+  background: linear-gradient(155deg, rgba(26, 11, 40, 0.93) 0%, rgba(40, 14, 52, 0.93) 100%);
+  border: 1px solid rgba(244, 114, 182, 0.42);
+  box-shadow:
+    0 8px 24px rgba(4, 1, 12, 0.58),
+    0 18px 44px rgba(131, 24, 67, 0.30),
+    inset 0 1px 0 rgba(251, 207, 232, 0.18);
+}
+
+/* Conjoined Satin Vice Glass Honeycomb Cluster Hex Tiles */
+.vice-hex-clip {
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+}
+
+.vice-hex-tile-glass {
+  background: linear-gradient(155deg, rgba(254, 245, 253, 0.94) 0%, rgba(245, 226, 248, 0.93) 100%);
+}
+
+.dark .vice-hex-tile-glass {
+  background: linear-gradient(155deg, rgba(30, 12, 46, 0.94) 0%, rgba(46, 16, 62, 0.93) 100%);
+}
+
+.vice-hex-hub-glass {
+  background: linear-gradient(150deg, rgba(190, 24, 93, 0.94) 0%, rgba(126, 34, 206, 0.94) 100%);
+}
+
+.dark .vice-hex-hub-glass {
+  background: linear-gradient(150deg, rgba(219, 39, 119, 0.94) 0%, rgba(147, 51, 234, 0.94) 100%);
+}
+
+@keyframes vice-hex-pop-out {
+  0% {
+    transform: translate3d(var(--hex-from-x, 0px), var(--hex-from-y, 0px), 0) scale(0.42);
+    opacity: 0;
+  }
+  64% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes vice-hex-hub-pop {
+  0% {
+    transform: scale(0.46);
+    opacity: 0;
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes vice-dock-pill-pop-in {
+  0% {
+    transform: translate3d(var(--pop-x, 0px), var(--pop-y, 10px), 0) scale(0.64);
+    opacity: 0;
+  }
+  68% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes vice-popover-pop-up {
+  0% {
+    transform: translate3d(0, 10px, 0) scale(0.84);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes vice-popover-pop-down {
+  0% {
+    transform: translate3d(0, -10px, 0) scale(0.88);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes vice-poi-select-bounce {
+  0% {
+    transform: scale(0.82);
+  }
+  52% {
+    transform: scale(1.14);
+  }
+  78% {
+    transform: scale(0.97);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.vice-hex-spring {
+  animation: vice-hex-pop-out 290ms cubic-bezier(0.34, 1.52, 0.64, 1) both;
+  will-change: transform, opacity;
+}
+
+.vice-hex-hub-spring {
+  animation: vice-hex-hub-pop 230ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  will-change: transform, opacity;
+}
+
+.vice-dock-pill-pop {
+  animation: vice-dock-pill-pop-in 260ms cubic-bezier(0.34, 1.52, 0.64, 1) both;
+  will-change: transform, opacity;
+}
+
+.vice-popover-pop-up {
+  transform-origin: bottom center;
+  animation: vice-popover-pop-up 240ms cubic-bezier(0.34, 1.5, 0.64, 1) both;
+  will-change: transform, opacity;
+}
+
+.vice-popover-pop-down {
+  animation: vice-popover-pop-down 240ms cubic-bezier(0.34, 1.48, 0.64, 1) both;
+  will-change: transform, opacity;
+}
+
+.vice-poi-select-pop {
+  transform-origin: 50% 82%;
+  animation: vice-poi-select-bounce 280ms cubic-bezier(0.34, 1.5, 0.64, 1) both;
+  will-change: transform;
+}
+
+.vice-hex-drop-shadow {
+  filter: drop-shadow(0 6px 14px rgba(18, 4, 34, 0.34))
+    drop-shadow(0 2px 5px rgba(190, 24, 93, 0.22));
+}
+
+.dark .vice-hex-drop-shadow {
+  filter: drop-shadow(0 8px 18px rgba(4, 1, 12, 0.64))
+    drop-shadow(0 2px 8px rgba(236, 72, 153, 0.28));
+}
+
+.vice-panel-header {
+  background: rgba(250, 235, 248, 0.95);
+  border-bottom: 1px solid rgba(162, 28, 175, 0.16);
+}
+
+.dark .vice-panel-header {
+  background: rgba(24, 10, 36, 0.94);
+  border-bottom: 1px solid rgba(236, 72, 153, 0.24);
+}
+
+/* Smooth GPU-composited scrolling containers and virtualized list rows */
+.atlas-scroll-smooth {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  contain: layout style;
+}
+
+.atlas-list-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 56px;
+}
+
+/* Unified Vice City Floating Tooltip / Spotlight Dock / Banner Pill */
+.vice-floating-pill {
+  background: linear-gradient(135deg, rgba(44, 21, 58, 0.96) 0%, rgba(62, 24, 72, 0.96) 100%);
+  border: 1px solid rgba(244, 114, 182, 0.44);
+  box-shadow:
+    0 4px 14px rgba(6, 2, 14, 0.48),
+    0 10px 26px rgba(131, 24, 67, 0.30),
+    inset 0 1px 0 rgba(251, 207, 232, 0.20);
+}
+
+.vice-floating-pill:hover {
+  background: linear-gradient(135deg, rgba(56, 24, 74, 0.98) 0%, rgba(76, 26, 88, 0.98) 100%);
+  border-color: rgba(244, 114, 182, 0.68);
+  box-shadow:
+    0 5px 16px rgba(6, 2, 14, 0.54),
+    0 12px 30px rgba(190, 24, 93, 0.36),
+    inset 0 1px 0 rgba(251, 207, 232, 0.28);
+}
+
+/* High-Contrast Vice City Orchid-to-Violet Primary CTA (WCAG AA >= 4.5:1 in both modes) */
+.vice-cta-primary {
+  background: linear-gradient(135deg, #be185d 0%, #7e22ce 100%);
+  color: #ffffff;
+  border: 1px solid rgba(251, 207, 232, 0.52);
+  box-shadow:
+    0 3px 10px rgba(126, 34, 206, 0.24),
+    0 6px 16px rgba(190, 24, 93, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+.vice-cta-primary:hover {
+  background: linear-gradient(135deg, #9d174d 0%, #6b21a8 100%);
+  box-shadow:
+    0 4px 12px rgba(126, 34, 206, 0.32),
+    0 8px 20px rgba(190, 24, 93, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+
+.dark .vice-cta-primary {
+  background: linear-gradient(135deg, #be185d 0%, #7e22ce 100%);
+  color: #ffffff;
+  border: 1px solid rgba(253, 242, 248, 0.62);
+  box-shadow:
+    0 3px 12px rgba(219, 39, 119, 0.34),
+    0 8px 20px rgba(147, 51, 234, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+
+.dark .vice-cta-primary:hover {
+  background: linear-gradient(135deg, #db2777 0%, #9333ea 100%);
+  box-shadow:
+    0 4px 14px rgba(236, 72, 153, 0.42),
+    0 10px 24px rgba(168, 85, 247, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.44);
+}
+
+/* Recessed Segmented Track & Subsurfaces */
+.vice-segmented-track {
+  background: rgba(134, 25, 143, 0.08);
+  border: 1px solid rgba(162, 28, 175, 0.16);
+}
+
+.dark .vice-segmented-track {
+  background: rgba(18, 7, 28, 0.64);
+  border: 1px solid rgba(244, 114, 182, 0.24);
+}
+
+.vice-subsurface {
+  background: rgba(255, 250, 255, 0.80);
+  border: 1px solid rgba(162, 28, 175, 0.16);
+  box-shadow: 0 2px 6px rgba(74, 18, 89, 0.06);
+}
+
+.dark .vice-subsurface {
+  background: rgba(46, 19, 62, 0.58);
+  border: 1px solid rgba(244, 114, 182, 0.22);
+  box-shadow: 0 3px 10px rgba(6, 2, 14, 0.34);
+}
+
+.vice-input {
+  background: rgba(255, 252, 255, 0.96);
+  color: #3b0f4c;
+  border: 1px solid rgba(162, 28, 175, 0.26);
+  box-shadow: inset 0 1px 2px rgba(74, 18, 89, 0.06);
+}
+
+.vice-input::placeholder {
+  color: #7e4282;
+}
+
+.vice-input:focus-visible {
+  outline: 2px solid #be185d;
+  outline-offset: 1px;
+}
+
+.dark .vice-input {
+  background: rgba(22, 9, 34, 0.86);
+  color: #fdf4ff;
+  border: 1px solid rgba(244, 114, 182, 0.30);
+  box-shadow: inset 0 1px 3px rgba(6, 2, 14, 0.44);
+}
+
+.dark .vice-input::placeholder {
+  color: #d8b4de;
+}
+
+.dark .vice-input:focus-visible {
+  outline: 2px solid #f472b6;
+  outline-offset: 1px;
+}
+
+/* Vice City Orchid-to-Violet Progress Bar */
+.vice-progress-fill {
+  background: linear-gradient(90deg, #be185d 0%, #9333ea 100%);
+}
+
+.dark .vice-progress-fill {
+  background: linear-gradient(90deg, #ec4899 0%, #a855f7 100%);
+}
+
+/* Clean Minimal Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(190, 24, 93, 0.34);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(236, 72, 153, 0.62);
+}
+
+/* Animated Corner Radial Action Wheel — Unified Vice City Pinkish-Purple Satin */
+.atlas-wheel-hub {
+  background: linear-gradient(135deg, rgba(251, 240, 249, 0.96) 0%, rgba(245, 224, 244, 0.96) 100%);
+  color: #4a1259;
+  border: 1px solid rgba(162, 28, 175, 0.34);
+  box-shadow:
+    2px 4px 12px rgba(88, 28, 135, 0.18),
+    6px 14px 28px rgba(157, 23, 77, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.dark .atlas-wheel-hub {
+  background: linear-gradient(135deg, rgba(48, 22, 62, 0.96) 0%, rgba(64, 24, 72, 0.96) 100%);
+  color: #fdf2f8;
+  border: 1px solid rgba(244, 114, 182, 0.48);
+  box-shadow:
+    2px 4px 14px rgba(8, 4, 18, 0.56),
+    8px 16px 32px rgba(157, 23, 77, 0.30),
+    inset 0 1px 0 rgba(251, 207, 232, 0.24);
+}
+
+.atlas-wheel-node {
+  background: linear-gradient(135deg, rgba(252, 242, 250, 0.96) 0%, rgba(246, 227, 246, 0.96) 100%);
+  color: #4a1259;
+  border: 1px solid rgba(162, 28, 175, 0.32);
+  box-shadow:
+    2px 4px 10px rgba(74, 18, 89, 0.16),
+    5px 10px 22px rgba(157, 23, 77, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+}
+
+.dark .atlas-wheel-node {
+  background: linear-gradient(135deg, rgba(44, 21, 58, 0.95) 0%, rgba(62, 24, 72, 0.95) 100%);
+  color: #fdf2f8;
+  border: 1px solid rgba(236, 72, 153, 0.44);
+  box-shadow:
+    2px 5px 12px rgba(6, 3, 16, 0.54),
+    6px 12px 26px rgba(131, 24, 67, 0.28),
+    inset 0 1px 0 rgba(251, 207, 232, 0.22);
+}
+
+.atlas-wheel-node-popped {
+  background: linear-gradient(135deg, #be185d 0%, #7e22ce 100%);
+  color: #ffffff;
+  border: 1px solid rgba(251, 207, 232, 0.78);
+  box-shadow:
+    4px 8px 18px rgba(126, 34, 206, 0.36),
+    10px 18px 34px rgba(190, 24, 93, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+.dark .atlas-wheel-node-popped {
+  background: linear-gradient(135deg, #db2777 0%, #9333ea 100%);
+  color: #ffffff;
+  border: 1px solid rgba(253, 242, 248, 0.84);
+  box-shadow:
+    4px 8px 18px rgba(219, 39, 119, 0.44),
+    10px 20px 38px rgba(147, 51, 234, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.48);
+}
+
+/* Sideways Dockable Pinkish/Purple Pill Drawer (High-Contrast Matte Satin, Zero Blur Stall) */
+.vice-dock-tab {
+  background: linear-gradient(135deg, rgba(251, 240, 249, 0.96) 0%, rgba(245, 224, 244, 0.96) 100%);
+  color: #4a1259;
+  border: 1px solid rgba(162, 28, 175, 0.34);
+  box-shadow:
+    0 3px 10px rgba(88, 28, 135, 0.16),
+    0 8px 22px rgba(157, 23, 77, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.vice-dock-tab:hover {
+  background: linear-gradient(135deg, rgba(250, 228, 246, 0.98) 0%, rgba(240, 206, 242, 0.98) 100%);
+  border-color: rgba(192, 38, 211, 0.56);
+  box-shadow:
+    0 4px 14px rgba(107, 33, 168, 0.24),
+    0 10px 26px rgba(190, 24, 93, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+.dark .vice-dock-tab {
+  background: linear-gradient(135deg, rgba(48, 22, 62, 0.96) 0%, rgba(64, 24, 72, 0.96) 100%);
+  color: #fdf2f8;
+  border: 1px solid rgba(244, 114, 182, 0.48);
+  box-shadow:
+    0 4px 14px rgba(8, 4, 18, 0.54),
+    0 10px 26px rgba(157, 23, 77, 0.28),
+    inset 0 1px 0 rgba(251, 207, 232, 0.24);
+}
+
+.dark .vice-dock-tab:hover {
+  background: linear-gradient(135deg, rgba(66, 26, 84, 0.98) 0%, rgba(88, 28, 96, 0.98) 100%);
+  border-color: rgba(244, 114, 182, 0.76);
+  box-shadow:
+    0 5px 16px rgba(8, 4, 18, 0.62),
+    0 12px 30px rgba(219, 39, 119, 0.36),
+    inset 0 1px 0 rgba(251, 207, 232, 0.34);
+}
+
+.vice-dock-pill {
+  background: linear-gradient(135deg, rgba(252, 242, 250, 0.96) 0%, rgba(246, 227, 246, 0.96) 100%);
+  color: #4a1259;
+  border: 1px solid rgba(162, 28, 175, 0.32);
+  box-shadow:
+    0 3px 10px rgba(74, 18, 89, 0.14),
+    0 8px 20px rgba(157, 23, 77, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+}
+
+.vice-dock-pill:hover {
+  background: linear-gradient(135deg, rgba(249, 224, 245, 0.98) 0%, rgba(238, 204, 244, 0.98) 100%);
+  border-color: rgba(192, 38, 211, 0.58);
+  box-shadow:
+    0 4px 14px rgba(107, 33, 168, 0.22),
+    0 10px 24px rgba(190, 24, 93, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+}
+
+.dark .vice-dock-pill {
+  background: linear-gradient(135deg, rgba(44, 21, 58, 0.95) 0%, rgba(62, 24, 72, 0.95) 100%);
+  color: #fdf2f8;
+  border: 1px solid rgba(236, 72, 153, 0.44);
+  box-shadow:
+    0 4px 12px rgba(6, 3, 16, 0.52),
+    0 10px 24px rgba(131, 24, 67, 0.28),
+    inset 0 1px 0 rgba(251, 207, 232, 0.22);
+}
+
+.dark .vice-dock-pill:hover {
+  background: linear-gradient(135deg, rgba(64, 26, 82, 0.98) 0%, rgba(88, 28, 98, 0.98) 100%);
+  border-color: rgba(244, 114, 182, 0.78);
+  box-shadow:
+    0 5px 16px rgba(6, 3, 16, 0.58),
+    0 12px 28px rgba(219, 39, 119, 0.36),
+    inset 0 1px 0 rgba(251, 207, 232, 0.34);
+}
+
+.vice-dock-pill-active {
+  background: linear-gradient(135deg, #be185d 0%, #7e22ce 100%);
+  color: #ffffff;
+  border: 1px solid rgba(251, 207, 232, 0.72);
+  box-shadow:
+    0 4px 14px rgba(126, 34, 206, 0.34),
+    0 10px 26px rgba(190, 24, 93, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+.vice-dock-pill-active:hover {
+  background: linear-gradient(135deg, #9d174d 0%, #6b21a8 100%);
+  border-color: rgba(255, 255, 255, 0.86);
+}
+
+.dark .vice-dock-pill-active {
+  background: linear-gradient(135deg, #db2777 0%, #9333ea 100%);
+  color: #ffffff;
+  border: 1px solid rgba(253, 242, 248, 0.78);
+  box-shadow:
+    0 4px 16px rgba(219, 39, 119, 0.44),
+    0 10px 28px rgba(147, 51, 234, 0.40),
+    inset 0 1px 0 rgba(255, 255, 255, 0.46);
+}
+
+.dark .vice-dock-pill-active:hover {
+  background: linear-gradient(135deg, #ec4899 0%, #a855f7 100%);
+}
+
+.vice-dock-popover {
+  background: rgba(252, 246, 252, 0.98);
+  border: 1px solid rgba(162, 28, 175, 0.26);
+  box-shadow:
+    0 6px 18px rgba(74, 18, 89, 0.16),
+    0 14px 32px rgba(157, 23, 77, 0.14);
+}
+
+.dark .vice-dock-popover {
+  background: rgba(26, 14, 38, 0.97);
+  border: 1px solid rgba(236, 72, 153, 0.40);
+  box-shadow:
+    0 8px 22px rgba(4, 2, 12, 0.62),
+    0 16px 36px rgba(131, 24, 67, 0.30);
+}
+
+/* Highlighted & Selected Map POI Pin Pulsing Radar Ripple + Subtle Vertical Lift (GPU Compositor-Only) */
+@keyframes vice-poi-ripple {
+  0% {
+    transform: translate3d(-50%, -50%, 0) scale(0.38);
+    opacity: 0.84;
+  }
+  70% {
+    opacity: 0.26;
+  }
+  100% {
+    transform: translate3d(-50%, -50%, 0) scale(2.15);
+    opacity: 0;
+  }
+}
+
+@keyframes vice-poi-lift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4.5px, 0);
+  }
+}
+
+.vice-poi-ripple-ring {
+  animation: vice-poi-ripple 1.65s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.vice-poi-ripple-ring-delayed {
+  animation: vice-poi-ripple 1.65s cubic-bezier(0.16, 1, 0.3, 1) 0.72s infinite;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.vice-poi-lift-active {
+  animation: vice-poi-lift 1.65s ease-in-out infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Hexagonal Tabletop Magnifier Activation Pulse (centered in inset-0 container — zero offset drift!) */
+@keyframes spotlight-hex-pulse {
+  0% {
+    transform: scale(0.90);
+    opacity: 0.88;
+  }
+  100% {
+    transform: scale(1.10);
+    opacity: 0;
+  }
+}
+
+.spotlight-activate-ripple {
+  transform-origin: center;
+  animation: spotlight-hex-pulse 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.hex-magnifier-shadow {
+  filter: drop-shadow(0 14px 28px rgba(12, 4, 24, 0.56))
+    drop-shadow(0 4px 12px rgba(190, 24, 93, 0.26));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vice-poi-ripple-ring {
+    animation: none;
+    transform: translate3d(-50%, -50%, 0) scale(1.28);
+    opacity: 0.76;
+  }
+
+  .vice-poi-ripple-ring-delayed {
+    animation: none;
+    transform: translate3d(-50%, -50%, 0) scale(1.7);
+    opacity: 0.34;
+  }
+
+  .vice-poi-lift-active {
+    animation: none;
+    transform: translate3d(0, -2px, 0);
+  }
+
+  .spotlight-activate-ripple {
+    display: none;
+  }
+
+  .vice-hex-spring,
+  .vice-hex-hub-spring,
+  .vice-dock-pill-pop,
+  .vice-popover-pop-up,
+  .vice-popover-pop-down,
+  .vice-poi-select-pop {
+    animation: none;
+  }
+}
+
+/* Google TV / Couch Mode: 10-foot overscan safe margins and bold D-pad focus rings */
+html.tv-couch-mode body {
+  padding: 12px 18px;
+  box-sizing: border-box;
+}
+
+html.tv-couch-mode button:focus-visible,
+html.tv-couch-mode a:focus-visible,
+html.tv-couch-mode input:focus-visible,
+html.tv-couch-mode select:focus-visible,
+html.tv-couch-mode textarea:focus-visible,
+html.tv-couch-mode [tabindex]:focus-visible {
+  outline: 3px solid #f472b6 !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 6px rgba(190, 24, 93, 0.28) !important;
+}
+
